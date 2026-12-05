@@ -1,0 +1,182 @@
+=== MODEL-BASED LEARNING ===
+n(A,hit) = 3
+n(B,stick) = 2
+n(C,hit) = 1
+n(D,hit) = 1
+n(E,stick) = 1
+(A,hit,B): count 2, P = 2/3 = 2/3 (~0.666667), reward sum 0, mean reward = 0
+(A,hit,END): count 1, P = 1/3 = 1/3 (~0.333333), reward sum -1, mean reward = -1
+(B,stick,END): count 2, P = 2/2 = 1, reward sum 0, mean reward = 0
+(C,hit,D): count 1, P = 1/1 = 1, reward sum 0, mean reward = 0
+(D,hit,E): count 1, P = 1/1 = 1, reward sum 0, mean reward = 0
+(E,stick,END): count 1, P = 1/1 = 1, reward sum 0, mean reward = 0
+(A,stick): unobserved
+(B,hit): unobserved
+(C,stick): unobserved
+(D,stick): unobserved
+(E,hit): unobserved
+Sweep 1: V1(A) = -1/3 (~-0.333333), V1(B) = 0, V1(C) = 0, V1(D) = 0, V1(E) = 0
+Sweep 2: V2(A) = -1/3 (~-0.333333), V2(B) = 0, V2(C) = 0, V2(D) = 0, V2(E) = 0
+missing states: []; affected by missing successors: []
+
+=== DIRECT EVALUATION (EVERY-VISIT MONTE CARLO) ===
+game 1 step 1: state A, return = 1
+game 1 step 2: state B, return = 1
+game 2 step 1: state A, return = -1
+game 3 step 1: state C, return = 0
+game 3 step 2: state D, return = 0
+game 3 step 3: state E, return = 0
+game 4 step 1: state A, return = -1
+game 4 step 2: state B, return = -1
+V(A) = sum -1 / N 3 = -1/3 (~-0.333333)
+V(B) = sum 0 / N 2 = 0
+V(C) = sum 0 / N 1 = 0
+V(D) = sum 0 / N 1 = 0
+V(E) = sum 0 / N 1 = 0
+
+=== TD(0), alpha = 1/10, gamma = 1 ===
+--- pass 1 ---
+update 1 (pass 1, game 1): V(A) old 0, r 0, V(B) 0, target 0, new 0
+update 2 (pass 1, game 1): V(B) old 0, r 1, V(END) 0, target 1, new 0.1
+update 3 (pass 1, game 2): V(A) old 0, r -1, V(END) 0, target -1, new -0.1
+update 4 (pass 1, game 3): V(C) old 0, r 0, V(D) 0, target 0, new 0
+update 5 (pass 1, game 3): V(D) old 0, r 0, V(E) 0, target 0, new 0
+update 6 (pass 1, game 3): V(E) old 0, r 0, V(END) 0, target 0, new 0
+update 7 (pass 1, game 4): V(A) old -0.1, r 0, V(B) 0.1, target 0.1, new -0.08
+update 8 (pass 1, game 4): V(B) old 0.1, r -1, V(END) 0, target -1, new -0.01
+--- pass 2 ---
+update 9 (pass 2, game 1): V(A) old -0.08, r 0, V(B) -0.01, target -0.01, new -0.073
+update 10 (pass 2, game 1): V(B) old -0.01, r 1, V(END) 0, target 1, new 0.091
+update 11 (pass 2, game 2): V(A) old -0.073, r -1, V(END) 0, target -1, new -0.1657
+update 12 (pass 2, game 3): V(C) old 0, r 0, V(D) 0, target 0, new 0
+update 13 (pass 2, game 3): V(D) old 0, r 0, V(E) 0, target 0, new 0
+update 14 (pass 2, game 3): V(E) old 0, r 0, V(END) 0, target 0, new 0
+update 15 (pass 2, game 4): V(A) old -0.1657, r 0, V(B) 0.091, target 0.091, new -0.14003
+update 16 (pass 2, game 4): V(B) old 0.091, r -1, V(END) 0, target -1, new -0.0181
+final V(A) = -0.14003
+final V(B) = -0.0181
+final V(C) = 0
+final V(D) = 0
+final V(E) = 0
+
+=== Q-LEARNING, alpha = 1/10, gamma = 1 ===
+--- pass 1 ---
+update 1 (pass 1, game 1): Q(A,hit) old 0, r 0, max Q(B) 0, target 0, new 0
+update 2 (pass 1, game 1): Q(B,stick) old 0, r 1, max Q(END) 0, target 1, new 0.1
+update 3 (pass 1, game 2): Q(A,hit) old 0, r -1, max Q(END) 0, target -1, new -0.1
+update 4 (pass 1, game 3): Q(C,hit) old 0, r 0, max Q(D) 0, target 0, new 0
+update 5 (pass 1, game 3): Q(D,hit) old 0, r 0, max Q(E) 0, target 0, new 0
+update 6 (pass 1, game 3): Q(E,stick) old 0, r 0, max Q(END) 0, target 0, new 0
+update 7 (pass 1, game 4): Q(A,hit) old -0.1, r 0, max Q(B) 0.1, target 0.1, new -0.08
+update 8 (pass 1, game 4): Q(B,stick) old 0.1, r -1, max Q(END) 0, target -1, new -0.01
+--- pass 2 ---
+update 9 (pass 2, game 1): Q(A,hit) old -0.08, r 0, max Q(B) 0, target 0, new -0.072
+update 10 (pass 2, game 1): Q(B,stick) old -0.01, r 1, max Q(END) 0, target 1, new 0.091
+update 11 (pass 2, game 2): Q(A,hit) old -0.072, r -1, max Q(END) 0, target -1, new -0.1648
+update 12 (pass 2, game 3): Q(C,hit) old 0, r 0, max Q(D) 0, target 0, new 0
+update 13 (pass 2, game 3): Q(D,hit) old 0, r 0, max Q(E) 0, target 0, new 0
+update 14 (pass 2, game 3): Q(E,stick) old 0, r 0, max Q(END) 0, target 0, new 0
+update 15 (pass 2, game 4): Q(A,hit) old -0.1648, r 0, max Q(B) 0.091, target 0.091, new -0.13922
+update 16 (pass 2, game 4): Q(B,stick) old 0.091, r -1, max Q(END) 0, target -1, new -0.0181
+final Q(A): stick 0, hit -0.13922, greedy: stick
+final Q(B): stick -0.0181, hit 0, greedy: hit
+final Q(C): stick 0, hit 0, greedy: tie (stick = hit)
+final Q(D): stick 0, hit 0, greedy: tie (stick = hit)
+final Q(E): stick 0, hit 0, greedy: tie (stick = hit)
+
+=== PAPER VERSUS PROGRAM ===
+| method | state / state-action | sweep / pass / update | paper | program | difference |
+| --- | --- | --- | --- | --- | --- |
+| model | n(A;hit) | counts | 3 | 3 | 0 |
+| model | n(B;stick) | counts | 2 | 2 | 0 |
+| model | n(C;hit) | counts | 1 | 1 | 0 |
+| model | n(D;hit) | counts | 1 | 1 | 0 |
+| model | n(E;stick) | counts | 1 | 1 | 0 |
+| model | P(B\|A;hit) | probability | 2/3 (~0.666667) | 2/3 (~0.666667) | 0 |
+| model | P(END\|A;hit) | probability | 1/3 (~0.333333) | 1/3 (~0.333333) | 0 |
+| model | P(END\|B;stick) | probability | 1 | 1 | 0 |
+| model | P(D\|C;hit) | probability | 1 | 1 | 0 |
+| model | P(E\|D;hit) | probability | 1 | 1 | 0 |
+| model | P(END\|E;stick) | probability | 1 | 1 | 0 |
+| model | R(A;hit;B) | mean reward | 0 | 0 | 0 |
+| model | R(A;hit;END) | mean reward | -1 | -1 | 0 |
+| model | R(B;stick;END) | mean reward | 0 | 0 | 0 |
+| model | R(C;hit;D) | mean reward | 0 | 0 | 0 |
+| model | R(D;hit;E) | mean reward | 0 | 0 | 0 |
+| model | R(E;stick;END) | mean reward | 0 | 0 | 0 |
+| model | V(A) | sweep 1 | -1/3 (~-0.333333) | -1/3 (~-0.333333) | 0 |
+| model | V(B) | sweep 1 | 0 | 0 | 0 |
+| model | V(C) | sweep 1 | 0 | 0 | 0 |
+| model | V(D) | sweep 1 | 0 | 0 | 0 |
+| model | V(E) | sweep 1 | 0 | 0 | 0 |
+| model | V(A) | sweep 2 | -1/3 (~-0.333333) | -1/3 (~-0.333333) | 0 |
+| model | V(B) | sweep 2 | 0 | 0 | 0 |
+| model | V(C) | sweep 2 | 0 | 0 | 0 |
+| model | V(D) | sweep 2 | 0 | 0 | 0 |
+| model | V(E) | sweep 2 | 0 | 0 | 0 |
+| MC | G(g1.s1;A) | return | 1 | 1 | 0 |
+| MC | G(g1.s2;B) | return | 1 | 1 | 0 |
+| MC | G(g2.s1;A) | return | -1 | -1 | 0 |
+| MC | G(g3.s1;C) | return | 0 | 0 | 0 |
+| MC | G(g3.s2;D) | return | 0 | 0 | 0 |
+| MC | G(g3.s3;E) | return | 0 | 0 | 0 |
+| MC | G(g4.s1;A) | return | -1 | -1 | 0 |
+| MC | G(g4.s2;B) | return | -1 | -1 | 0 |
+| MC | V(A) | average | -1/3 (~-0.333333) | -1/3 (~-0.333333) | 0 |
+| MC | V(B) | average | 0 | 0 | 0 |
+| MC | V(C) | average | 0 | 0 | 0 |
+| MC | V(D) | average | 0 | 0 | 0 |
+| MC | V(E) | average | 0 | 0 | 0 |
+| MC | N(A) | count | 3 | 3 | 0 |
+| MC | N(B) | count | 2 | 2 | 0 |
+| MC | N(C) | count | 1 | 1 | 0 |
+| MC | N(D) | count | 1 | 1 | 0 |
+| MC | N(E) | count | 1 | 1 | 0 |
+| TD0 | V(A) | update 1 | 0 | 0 | 0 |
+| TD0 | V(B) | update 2 | 0.1 | 0.1 | 0 |
+| TD0 | V(A) | update 3 | -0.1 | -0.1 | 0 |
+| TD0 | V(C) | update 4 | 0 | 0 | 0 |
+| TD0 | V(D) | update 5 | 0 | 0 | 0 |
+| TD0 | V(E) | update 6 | 0 | 0 | 0 |
+| TD0 | V(A) | update 7 | -0.08 | -0.08 | 0 |
+| TD0 | V(B) | update 8 | -0.01 | -0.01 | 0 |
+| TD0 | V(A) | update 9 | -0.073 | -0.073 | 0 |
+| TD0 | V(B) | update 10 | 0.091 | 0.091 | 0 |
+| TD0 | V(A) | update 11 | -0.1657 | -0.1657 | 0 |
+| TD0 | V(C) | update 12 | 0 | 0 | 0 |
+| TD0 | V(D) | update 13 | 0 | 0 | 0 |
+| TD0 | V(E) | update 14 | 0 | 0 | 0 |
+| TD0 | V(A) | update 15 | -0.14003 | -0.14003 | 0 |
+| TD0 | V(B) | update 16 | -0.0181 | -0.0181 | 0 |
+| TD0 | V(A) | final | -0.14003 | -0.14003 | 0 |
+| TD0 | V(B) | final | -0.0181 | -0.0181 | 0 |
+| TD0 | V(C) | final | 0 | 0 | 0 |
+| TD0 | V(D) | final | 0 | 0 | 0 |
+| TD0 | V(E) | final | 0 | 0 | 0 |
+| Q | Q(A;hit) | update 1 | 0 | 0 | 0 |
+| Q | Q(B;stick) | update 2 | 0.1 | 0.1 | 0 |
+| Q | Q(A;hit) | update 3 | -0.1 | -0.1 | 0 |
+| Q | Q(C;hit) | update 4 | 0 | 0 | 0 |
+| Q | Q(D;hit) | update 5 | 0 | 0 | 0 |
+| Q | Q(E;stick) | update 6 | 0 | 0 | 0 |
+| Q | Q(A;hit) | update 7 | -0.08 | -0.08 | 0 |
+| Q | Q(B;stick) | update 8 | -0.01 | -0.01 | 0 |
+| Q | Q(A;hit) | update 9 | -0.072 | -0.072 | 0 |
+| Q | Q(B;stick) | update 10 | 0.091 | 0.091 | 0 |
+| Q | Q(A;hit) | update 11 | -0.1648 | -0.1648 | 0 |
+| Q | Q(C;hit) | update 12 | 0 | 0 | 0 |
+| Q | Q(D;hit) | update 13 | 0 | 0 | 0 |
+| Q | Q(E;stick) | update 14 | 0 | 0 | 0 |
+| Q | Q(A;hit) | update 15 | -0.13922 | -0.13922 | 0 |
+| Q | Q(B;stick) | update 16 | -0.0181 | -0.0181 | 0 |
+| Q | Q(A;hit) | final | -0.13922 | -0.13922 | 0 |
+| Q | Q(A;stick) | final | 0 | 0 | 0 |
+| Q | Q(B;hit) | final | 0 | 0 | 0 |
+| Q | Q(B;stick) | final | -0.0181 | -0.0181 | 0 |
+| Q | Q(C;hit) | final | 0 | 0 | 0 |
+| Q | Q(C;stick) | final | 0 | 0 | 0 |
+| Q | Q(D;hit) | final | 0 | 0 | 0 |
+| Q | Q(D;stick) | final | 0 | 0 | 0 |
+| Q | Q(E;hit) | final | 0 | 0 | 0 |
+| Q | Q(E;stick) | final | 0 | 0 | 0 |
+rows compared: 92; rows with a nonzero difference or missing: 0

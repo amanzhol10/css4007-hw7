@@ -1,0 +1,6 @@
+state,q_stick,q_hit,greedy
+A,0,-0.13922,stick
+B,-0.0181,0,hit
+C,0,0,tie (stick = hit)
+D,0,0,tie (stick = hit)
+E,0,0,tie (stick = hit)

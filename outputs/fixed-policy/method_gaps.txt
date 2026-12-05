@@ -1,0 +1,3 @@
+seed 11: mean |model - MC| = 0.0192, mean |TD - MC| = 0.1124 over 10 states with >= 200 visits
+seed 22: mean |model - MC| = 0.0157, mean |TD - MC| = 0.1051 over 11 states with >= 200 visits
+seed 33: mean |model - MC| = 0.0132, mean |TD - MC| = 0.0848 over 10 states with >= 200 visits

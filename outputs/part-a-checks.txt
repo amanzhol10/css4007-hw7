@@ -1,0 +1,18 @@
+Blackjack restricted table: 10 * 10 * 2 = 200; Q entries = 400
+Gymnasium declared observation space bound: 32 * 11 * 2 = 704
+Durak hands C(36,6) = 1947792
+Durak opponent hands C(29,6) = 475020
+Durak remaining stock orderings of 23 unknown cards: 23! = 25852016738884976640000
+Durak hidden configurations given the observations: C(29,6) * 23! = 12280224991305141603532800000
+Durak defence cards against 10C with hearts trump: [('A', 'C'), ('7', 'H'), ('Q', 'H')]; with pick-up: 4
+Tic-tac-toe encodings 3^9 = 19683
+Tic-tac-toe reachable legal positions (BFS, stop at first win) = 5478
+Boards with X count equal to O count or one more: 6046
+Example board X=2 O=2, turn = X, legal squares [4, 6, 7, 8, 9], count 5
+Nim configurations (2+1)(3+1)(4+1) = 60; with player to move = 120
+Nim moves at (2,3,4): [(1, 1), (1, 2), (2, 1), (2, 2), (2, 3), (3, 1), (3, 2), (3, 3), (3, 4)] count 9
+Nim moves at (0,1,2): [(2, 1), (3, 1), (3, 2)] count 3
+Nim moves at (0,0,0): [] count 0
+Nim unordered (sorted) pile multisets reachable by shrinking (2,3,4): 28
+Nim labelled configurations reachable from (2,3,4): 60
+Nim (configuration, player-to-move) pairs reachable from (2,3,4) with starting player fixed: 112 of 120

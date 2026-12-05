@@ -1,0 +1,93 @@
+method,item,step,value
+model,n(A;hit),counts,3
+model,n(B;stick),counts,2
+model,n(C;hit),counts,1
+model,n(D;hit),counts,1
+model,n(E;stick),counts,1
+model,P(B|A;hit),probability,2/3
+model,P(END|A;hit),probability,1/3
+model,P(END|B;stick),probability,1
+model,P(D|C;hit),probability,1
+model,P(E|D;hit),probability,1
+model,P(END|E;stick),probability,1
+model,R(A;hit;B),mean reward,0
+model,R(A;hit;END),mean reward,-1
+model,R(B;stick;END),mean reward,0
+model,R(C;hit;D),mean reward,0
+model,R(D;hit;E),mean reward,0
+model,R(E;stick;END),mean reward,0
+model,V(A),sweep 1,-1/3
+model,V(B),sweep 1,0
+model,V(C),sweep 1,0
+model,V(D),sweep 1,0
+model,V(E),sweep 1,0
+model,V(A),sweep 2,-1/3
+model,V(B),sweep 2,0
+model,V(C),sweep 2,0
+model,V(D),sweep 2,0
+model,V(E),sweep 2,0
+MC,G(g1.s1;A),return,1
+MC,G(g1.s2;B),return,1
+MC,G(g2.s1;A),return,-1
+MC,G(g3.s1;C),return,0
+MC,G(g3.s2;D),return,0
+MC,G(g3.s3;E),return,0
+MC,G(g4.s1;A),return,-1
+MC,G(g4.s2;B),return,-1
+MC,V(A),average,-1/3
+MC,V(B),average,0
+MC,V(C),average,0
+MC,V(D),average,0
+MC,V(E),average,0
+MC,N(A),count,3
+MC,N(B),count,2
+MC,N(C),count,1
+MC,N(D),count,1
+MC,N(E),count,1
+TD0,V(A),update 1,0
+TD0,V(B),update 2,0.1
+TD0,V(A),update 3,-0.1
+TD0,V(C),update 4,0
+TD0,V(D),update 5,0
+TD0,V(E),update 6,0
+TD0,V(A),update 7,-0.08
+TD0,V(B),update 8,-0.01
+TD0,V(A),update 9,-0.073
+TD0,V(B),update 10,0.091
+TD0,V(A),update 11,-0.1657
+TD0,V(C),update 12,0
+TD0,V(D),update 13,0
+TD0,V(E),update 14,0
+TD0,V(A),update 15,-0.14003
+TD0,V(B),update 16,-0.0181
+TD0,V(A),final,-0.14003
+TD0,V(B),final,-0.0181
+TD0,V(C),final,0
+TD0,V(D),final,0
+TD0,V(E),final,0
+Q,Q(A;hit),update 1,0
+Q,Q(B;stick),update 2,0.1
+Q,Q(A;hit),update 3,-0.1
+Q,Q(C;hit),update 4,0
+Q,Q(D;hit),update 5,0
+Q,Q(E;stick),update 6,0
+Q,Q(A;hit),update 7,-0.08
+Q,Q(B;stick),update 8,-0.01
+Q,Q(A;hit),update 9,-0.072
+Q,Q(B;stick),update 10,0.091
+Q,Q(A;hit),update 11,-0.1648
+Q,Q(C;hit),update 12,0
+Q,Q(D;hit),update 13,0
+Q,Q(E;stick),update 14,0
+Q,Q(A;hit),update 15,-0.13922
+Q,Q(B;stick),update 16,-0.0181
+Q,Q(A;hit),final,-0.13922
+Q,Q(A;stick),final,0
+Q,Q(B;hit),final,0
+Q,Q(B;stick),final,-0.0181
+Q,Q(C;hit),final,0
+Q,Q(C;stick),final,0
+Q,Q(D;hit),final,0
+Q,Q(D;stick),final,0
+Q,Q(E;hit),final,0
+Q,Q(E;stick),final,0
